@@ -481,6 +481,15 @@ p.center{text-align:center;margin:2px 0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
+/* 아이폰처럼 좁은 화면(12/20): 어휘 표가 오른쪽으로 조금 넘치던 것 — 칸 여백·글씨를 줄이고 표기·읽기만 줄바꿈 금지 */
+@media (max-width:430px){
+  .tbl.voc{font-size:14px}
+  .tbl.voc th,.tbl.voc td{padding:6px 6px}
+  .tbl.voc td{font-size:15px}
+  .tbl.voc td:nth-child(3){word-break:keep-all;overflow-wrap:anywhere}
+  .tblwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
 </style>
 </head>
 <body>

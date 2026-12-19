@@ -1,7 +1,7 @@
-/* sw.js — JPT 모의·해설 아이패드 셸의 서비스 워커(ipad.py 가 만듦). 판 1fbb1128bcec
+/* sw.js — JPT 모의·해설 아이패드 셸의 서비스 워커(ipad.py 가 만듦). 판 1fbd4ee380c9
    프로그램 파일(이 폴더)만 기기에 저장해서 인터넷이 없어도 열리게 해요.
    책 자료·음원은 앱이 GitHub API 로 받아 IndexedDB 에 따로 저장해요(여기서는 손대지 않음). */
-const CACHE = 'jptcbt-shell-1fbb1128bcec';
+const CACHE = 'jptcbt-shell-1fbd4ee380c9';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
